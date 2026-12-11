@@ -921,6 +921,6 @@
     "Selected records, not a complete census. Legacy record IDs identify archive entries, not independently verified game run identifiers.",
     "A checkpoint and later defeat of the same run share its run ID. Muse grouped entries represent three identical attempts each.",
     "Engine active time is the engine-reported activeRealDurationSec; not equivalent to total controller elapsed time. Decision throughput is only reported when both measurement boundaries match.",
-    "The official Playground share URL has not been verified; the play link is the standalone build."
+    "The organizer-provided Google Playground URL is https://playground.google/g/RgMMDD; the standalone build remains an alternative."
   ]
 }

@@ -12,4 +12,4 @@ Use a branch and pull request for changes. Review data and generated files befor
 
 ## Data and limitations
 
-The archive contains selected historical records, verified Opus terminal exports and a dated active checkpoint. It is not a live stream, a complete census, or a ranking of intrinsic model intelligence. The standalone game link is retained pending verification of the official Playground link. Source artwork is retained from the previous public site. Raw evidence remains private.
+The archive contains selected historical records, verified Opus terminal exports and a dated active checkpoint. It is not a live stream, a complete census, or a ranking of intrinsic model intelligence. The primary Play game link points to the organizer-provided Google Playground URL (https://playground.google/g/RgMMDD); the standalone build remains available in the footer. Source artwork is retained from the previous public site. Raw evidence remains private.
