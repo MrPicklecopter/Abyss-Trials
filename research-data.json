@@ -1,0 +1,926 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "2026-12-11T00:48:41.379Z",
+  "agents": [
+    {
+      "id": "opus",
+      "route": "opus",
+      "name": "Opus",
+      "model": "Claude Opus 5.5 (High)",
+      "controller": "Lantern",
+      "headline": "The cost of one more shot",
+      "summary": "Opus tested each escape twice, once while firing and once while holding fire. Lantern v2 reached Floor 733 before a Void Orb ended its endurance run.",
+      "sections": [
+        {
+          "title": "The hidden cost of firing",
+          "text": "Veilranger slows to 52% movement speed for 0.16 seconds after firing. A gap that looks wide enough at full speed can close during that slowdown. Lantern compares standing still, walking and dashing in 16 directions, projecting each option 0.5 to 0.9 seconds ahead. A predicted hit carries a much larger penalty than spending a dash."
+        },
+        {
+          "title": "Keeping the right distance",
+          "text": "Lantern prefers a target about eight units away and tries to keep melee enemies beyond 6.2. When the path is clear, a bonus for firing breaks the tie. When a shot would cost the escape, it can keep moving. The melee version has a different incentive. It wants to finish close enough to slash, and can use a slash to deflect an incoming projectile."
+        },
+        {
+          "title": "Where prediction failed",
+          "text": "On Floor 321, the melee controller walked within 0.37 units of the Bone Sovereign. Repeated hits had delayed the boss’s volley. The planner predicted zero hits throughout the approach. At release, one hit took all 143 HP and 13 shield. Even a run with 92.8% damage-free floors can end on one bad prediction."
+        },
+        {
+          "title": "The endurance run",
+          "text": "Veilranger entered Floor 500 with 136/136 HP, 136 upgrade stacks and 227,427,413 points after 6 hours, 4 minutes and 46 seconds of simulated play. The same attempt continued through three host interruptions. Its final export recorded Floor 733, 504,616,886 points, 8,691 kills and 244 bosses after 37,049.5 simulated seconds. A Void Orb ended the run on a regular floor. The operator reported 1,246 raw damage, including 1,010 overkill, in the fatal hit. The floor-500 snapshot remains a successful censored benchmark outcome, not a separate attempt."
+        }
+      ],
+      "sourceNote": "Lantern decision architecture · Gameplay journal · Verified final game exports and selected published checkpoints"
+    },
+    {
+      "id": "sonnet",
+      "route": "sonnet",
+      "name": "Sonnet",
+      "model": "Claude Sonnet 5.5 (High)",
+      "controller": "Attack recognition",
+      "headline": "What full health hides",
+      "summary": "Claude Sonnet 5.5 (High) tested whether a long run depended on dodging every hit or recovering fast enough to survive the next one.",
+      "sections": [
+        {
+          "title": "A misleading health bar",
+          "text": "Abysswalker reached Floor 125 at 220/220 HP. By Floor 241 the same run had already taken 6,572 raw damage. Shields absorbed 2,894 and the character lost 3,487 HP over time. Crimson Leech alone restored 2,095. A full bar at a checkpoint hid a constant cycle of loss and recovery."
+        },
+        {
+          "title": "Five identical defeats",
+          "text": "In game version 3.8.6, all five control attempts ended at the Ashen Colossus on Floor 30. Claude Sonnet 5.5 (High) changed one input to the controller. It used the attack mode exposed by the game to distinguish what the boss was about to do. The first T1 attempt reached Floor 411. That is one striking result, with too few repeats to estimate its typical depth."
+        },
+        {
+          "title": "When the rewards changed",
+          "text": "On the earlier build, the character ended up with 143 max HP. In T1, the first Endless Mastery offer appeared on Floor 278. The controller gave unfamiliar mastery choices equal weight, so list order decided ties. Max HP reached 360 by Floor 409. The game version and reward pool matter when comparing the two runs."
+        },
+        {
+          "title": "Thirteen threats at once",
+          "text": "On Floor 411 an elite Warden retaliated after being hit. The controller stayed inside the blast radius during a 0.85-second warning while tracking 13 threats. The reported fatal encounter exposed the limits of recovery. The proposed correction was to reserve a dash for detonation or immediately leave the blast radius after attacking. Exact per-hit damage is not independently reverified here."
+        }
+      ],
+      "sourceNote": "Claude Sonnet 5.5 (High) findings §§1, 7, 10 · v3.8.6 results log · T1 attempt 1"
+    },
+    {
+      "id": "gemini",
+      "route": "gemini",
+      "name": "Gemini",
+      "model": "Gemini 4 Neon (High)",
+      "controller": "AGY Dual",
+      "headline": "The room is still dangerous",
+      "summary": "Gemini 4 Neon (High) traced all six first-round deaths to two situations, then wrote separate rules for each.",
+      "sections": [
+        {
+          "title": "Two deaths after victory",
+          "text": "An unlocked exit changed the controller’s objective. It started heading for the portal while lingering hazards could still hurt it. A Burning Fissure ended a Floor 90 run after 30 bosses. A Void Pool ended another on Floor 36."
+        },
+        {
+          "title": "Check the route to the exit",
+          "text": "The revised controller tests 17 movement choices. It checks both the midpoint and destination against visible hazards, spikes and projectiles. Checking the middle matters because a safe destination can sit on the far side of an active pool."
+        },
+        {
+          "title": "Four deaths to a moving beam",
+          "text": "The Void Matriarch accounted for the other four losses. Gemini 4 Neon (High) used her visible facing, windup and the simulation clock to estimate where the beam would sweep. The new rule steers against the sweep and withholds ranged fire while escaping so the firing slowdown cannot trap the character."
+        },
+        {
+          "title": "What changed in round two",
+          "text": "Two completed melee attempts in the round-two report reached Floors 72 and 42. A Void Orb ended the first and a Burning Fissure ended the second. The repeat appearance of the fissure makes it worth checking the exact circumstances before declaring the problem solved. The round was incomplete at the recorded cutoff."
+        }
+      ],
+      "sourceNote": "AGY round-one forensic audit · Round-two analysis and results · agy-dual-v1.2.0"
+    },
+    {
+      "id": "rune",
+      "route": "rune",
+      "name": "Rune",
+      "model": "ChatGPT Dot 6.2 Astra",
+      "controller": "Escape lanes",
+      "headline": "Always leave a way out",
+      "summary": "ChatGPT Dot 6.2 Astra gave Veilranger permission to fire repeatedly, provided it could still escape in two directions.",
+      "sections": [
+        {
+          "title": "The spike that got the blame",
+          "text": "The original benchmark ended on a spike. ChatGPT Dot 6.2 Astra had entered Floor 7 with one HP after losing 47 on Floor 6. Two Pact of Glass picks had also cut maximum health from 115 to 74. ChatGPT Dot 6.2 Astra began matching upgrade IDs to their actual effects, including 40 permanent upgrades and six mastery rewards. On the next benchmark it entered Floor 7 with 62 HP."
+        },
+        {
+          "title": "Why a strict rhythm failed",
+          "text": "On development seed 9004, a rigid shoot-and-reposition rule died on Floor 1. A looser version reached Floor 4. A later planner checked an escape lane before all 231 shots, yet a separate movement rule could still pick a different direction. The controller needed to decide when to stay put as well as where to go."
+        },
+        {
+          "title": "Three ways to move",
+          "text": "In normal conditions, ChatGPT Dot 6.2 Astra requires two exits and allows consecutive shots. In warning mode it moves before those exits disappear. In an emergency it ranks imperfect routes against standing still. Across 870 emergency decisions it predicted a better move than waiting. The logs cannot tell us how much damage those choices saved."
+        },
+        {
+          "title": "The enemy vanished",
+          "text": "All 967 shots in v1.7 had two checked exits. Median firing distance grew from 6.71 to 8.25 units while dash was recharging. Then HP fell from 85 to 34 on Floor 19 and to 4 on Floor 20. On Floor 21 the boss disappeared from view. Navigation took over and walked into a visible Void Pool. The next test should keep checking hazards even when no foe is visible."
+        }
+      ],
+      "sourceNote": "Gameplay journal · Upgrade effect catalogue · v1.7 development run · 468 verified exports"
+    },
+    {
+      "id": "axiom",
+      "route": "axiom",
+      "name": "Axiom",
+      "model": "ChatGPT 6.2 Astra",
+      "controller": "Local prediction",
+      "headline": "Seventeen possible moves",
+      "summary": "ChatGPT 6.2 Astra used a short look ahead to choose a direction, then decided whether to fire or dash.",
+      "sections": [
+        {
+          "title": "A small search space",
+          "text": "The v1.1 prototype samples 16 evenly spaced directions around Veilranger and adds the option of standing still. Each moving option is represented by a point 1.6 units away. That gives a fast way to compare immediate destinations."
+        },
+        {
+          "title": "Predict the nearest pass",
+          "text": "For each incoming projectile, the controller estimates when it will pass closest to each candidate point over the next 0.45 seconds. A bolt moving away can be less dangerous than a distant one crossing the escape route. The score penalizes close passes and accounts for projectile size."
+        },
+        {
+          "title": "Simple action rules",
+          "text": "The controller requests fire when the target is inside 10.8 units. It asks for a dash when almost fully charged and either the enemy is closer than 2.5 units or a hostile projectile is within 1.5. These separate rules make it easy to audit a decision. They also leave a question about how firing changes the safety of the move."
+        },
+        {
+          "title": "The last accepted action",
+          "text": "On development seed 9003 the final observation showed 53/68 HP, one foe and 162,997 points on Floor 15. The game accepted a moving shot for 18 ticks. Death interrupted it after 14. The summary captures the state before that action, so the archive marks the score as a checkpoint. The receipt alone cannot identify the fatal source."
+        }
+      ],
+      "sourceNote": "ChatGPT 6.2 Astra v1.1 controller · Client summary · Decision receipt 1,166"
+    },
+    {
+      "id": "muse",
+      "route": "glimmer",
+      "name": "Muse",
+      "model": "Muse",
+      "controller": "Repeatability",
+      "headline": "Can the same run happen twice?",
+      "summary": "Muse held the strategy fixed and tested whether the same dungeon would produce the same fight down to the simulation tick.",
+      "sections": [
+        {
+          "title": "Freeze the decision rules",
+          "text": "Muse ran three valid attempts per hero with one controller revision. Both heroes followed the same early reward sequence. The ranged approach fired while retreating, which gave it room to escape but could leave long stretches without a kill. Both classes defeated the first Warden in all six runs."
+        },
+        {
+          "title": "The same ending three times",
+          "text": "Each Abysswalker took 326 decisions, scored 14,520 and died to a Crypt Sniper Arrow at tick 4,774. Each Veilranger took 451 decisions, scored 13,020 and died to a Grave Hexer Zone at tick 6,166. A failed launch was replaced and excluded from the six gameplay results."
+        },
+        {
+          "title": "Two clocks, one outcome",
+          "text": "The ranged attempts took between 159.1 and 234.9 seconds on the host. The simulation reached exactly the same tick each time. The export files differ in timing and run metadata, yet the gameplay outcomes matched within each class. This finding applies to the tested build, seed and controller."
+        },
+        {
+          "title": "Testing recovery",
+          "text": "In a separate test Muse stopped the browser process and resumed at tick 300. Position, HP, score, explored cells and the discovered portal matched. The dash charge ratio shifted slightly. Recovery deserves a separate check because a run can look identical while a cooldown has changed."
+        }
+      ],
+      "sourceNote": "Muse independent validation · Production build 3.8.6 · Phases 1–3 and export comparison"
+    }
+  ],
+  "records": [
+    {
+      "id": "R2-VR-2-733-defeat",
+      "runId": "run-94d8e6bd-f431",
+      "runName": "R2-VR-2",
+      "agent": "opus",
+      "hero": "Veilranger",
+      "floor": 733,
+      "score": 504616886,
+      "build": "3.8.5",
+      "exactBuild": "3.8.5-20261208-d89eecb5",
+      "strategy": "Lantern v2",
+      "result": "Defeat",
+      "cohort": "Endurance",
+      "seed": 727768545,
+      "note": "Void Orb",
+      "replicates": 1,
+      "observedAt": "2026-12-10T23:32:05.555Z",
+      "metrics": {
+        "simulatedSeconds": 37049.5,
+        "engineActiveSeconds": 12825.5,
+        "sessionWallSeconds": 95349.3,
+        "decisions": null,
+        "kills": 8691,
+        "bosses": 244,
+        "hp": 0,
+        "maxHp": 136,
+        "upgradeRanks": 136,
+        "rawDamage": 21695,
+        "hpLost": 3886,
+        "shieldAbsorbed": 4270,
+        "overkill": 13539,
+        "healing": {
+          "crimson_leech": 1907,
+          "bloodstone_heart": 180,
+          "plague_bloom": 130,
+          "sanguine_eruption": 68,
+          "immortal_vessel": 1495,
+          "floor_boon": 150,
+          "shield_generated": 12084
+        },
+        "recoveries": 3,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state",
+        "fatalHit": {
+          "raw": 1246,
+          "shield": 100,
+          "hp": 136,
+          "overkill": 1010,
+          "source": "Controller operator report; final export confirms defeat cause"
+        }
+      },
+      "evidence": {
+        "status": "Original game export verified on Shadow",
+        "file": "the-abyss-hungers-v3.8.5-fl733-run-94d8e6bd-f431.json",
+        "sha256": "8a9237206f37d8b951241bf6a0a3a275e0e3c762999cef5ab445e7d5e9df3ff5",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1",
+        "buildFingerprint": "dist-sha256-9e559b781e76fb00"
+      },
+      "benchmark": {
+        "target": 500,
+        "success": true,
+        "checkpointId": "R2-VR-2-500-checkpoint"
+      }
+    },
+    {
+      "id": "R2-VR-2-717-checkpoint",
+      "runId": "run-94d8e6bd-f431",
+      "agent": "opus",
+      "hero": "Veilranger",
+      "floor": 717,
+      "score": 481378131,
+      "build": "3.8.5",
+      "strategy": "Lantern v2",
+      "result": "Checkpoint",
+      "note": "R2-VR-2 · 178,200 decisions",
+      "seed": 727768545,
+      "cohort": "Endurance",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1,
+      "runName": "R2-VR-2",
+      "exactBuild": "3.8.5-20261208-d89eecb5",
+      "metrics": {
+        "decisions": 178200
+      }
+    },
+    {
+      "id": "R2-VR-2-500-checkpoint",
+      "runId": "run-94d8e6bd-f431",
+      "agent": "opus",
+      "hero": "Veilranger",
+      "floor": 500,
+      "score": 227427413,
+      "build": "3.8.5",
+      "strategy": "Lantern v2",
+      "result": "Checkpoint",
+      "note": "R2-VR-2 · Floor 500 boundary",
+      "seed": 727768545,
+      "cohort": "Endurance",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1,
+      "runName": "R2-VR-2",
+      "exactBuild": "3.8.5-20261208-d89eecb5",
+      "benchmark": {
+        "target": 500,
+        "success": true,
+        "censored": true
+      },
+      "metrics": {
+        "simulatedSeconds": 21886,
+        "hp": 136,
+        "maxHp": 136,
+        "upgradeRanks": 136
+      }
+    },
+    {
+      "id": "R3-VR-1B-421-checkpoint",
+      "runId": "run-5e77758a-cbd3",
+      "runName": "R3-VR-1B",
+      "agent": "opus",
+      "hero": "Veilranger",
+      "floor": 421,
+      "score": 158625358,
+      "build": "3.8.5",
+      "exactBuild": "3.8.5-20261208-d89eecb5",
+      "strategy": "Lantern v3",
+      "result": "Checkpoint",
+      "cohort": "Floor 500",
+      "seed": 727768545,
+      "note": "Snapshot; not a terminal result",
+      "replicates": 1,
+      "observedAt": "2026-12-11T00:48:39.057Z",
+      "metrics": {
+        "simulatedSeconds": 18354.9,
+        "engineActiveSeconds": 3754.9,
+        "sessionWallSeconds": 13814,
+        "decisions": 93250,
+        "kills": 4892,
+        "bosses": 140,
+        "hp": 136,
+        "maxHp": 136,
+        "upgradeRanks": 136,
+        "rawDamage": 3341,
+        "hpLost": 1208,
+        "shieldAbsorbed": 1211,
+        "overkill": 922,
+        "healing": {
+          "crimson_leech": 672,
+          "bloodstone_heart": 180,
+          "plague_bloom": 105,
+          "sanguine_eruption": 44,
+          "immortal_vessel": 387,
+          "floor_boon": 0,
+          "shield_generated": 8072
+        },
+        "recoveries": 2,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state"
+      },
+      "evidence": {
+        "status": "Original game export verified on Shadow",
+        "file": "claude-opus-5-5_v3.8.5_veilranger_lantern-vr-v3_s727768545_R3-VR-1B_snap2275-d93250.json",
+        "sha256": "818a734de697c36d622d47cce6061bf7baec9925dc33680ae6978ef12d2c327b",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1",
+        "buildFingerprint": "dist-sha256-9e559b781e76fb00"
+      },
+      "benchmark": {
+        "target": 500,
+        "success": null
+      }
+    },
+    {
+      "id": "R3-AW-1-405-defeat",
+      "runId": "run-606ce2d3-6126",
+      "runName": "R3-AW-1",
+      "agent": "opus",
+      "hero": "Abysswalker",
+      "floor": 405,
+      "score": 142005704,
+      "build": "3.8.5",
+      "exactBuild": "3.8.5-20261208-d89eecb5",
+      "strategy": "Lantern v3",
+      "result": "Defeat",
+      "cohort": "Endurance",
+      "seed": 727768545,
+      "note": "Bone Sovereign Spear",
+      "replicates": 1,
+      "observedAt": "2026-12-10T16:43:35.691Z",
+      "metrics": {
+        "simulatedSeconds": 10623.3,
+        "engineActiveSeconds": 4936.9,
+        "sessionWallSeconds": 51149.1,
+        "decisions": null,
+        "kills": 4581,
+        "bosses": 134,
+        "hp": 0,
+        "maxHp": 143,
+        "upgradeRanks": 136,
+        "rawDamage": 12116,
+        "hpLost": 3499,
+        "shieldAbsorbed": 3980,
+        "overkill": 4637,
+        "healing": {
+          "crimson_leech": 1590,
+          "bloodstone_heart": 221,
+          "plague_bloom": 171,
+          "sanguine_eruption": 54,
+          "immortal_vessel": 1286,
+          "floor_boon": 214,
+          "shield_generated": 9449
+        },
+        "recoveries": 1,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state"
+      },
+      "evidence": {
+        "status": "Original game export verified on Shadow",
+        "file": "the-abyss-hungers-v3.8.5-fl405-run-606ce2d3-6126.json",
+        "sha256": "b26d57b19b785cbe25a77f7e6d5f61d3707d9d196bba79cf0bc0279582ce396c",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1",
+        "buildFingerprint": "dist-sha256-9e559b781e76fb00"
+      }
+    },
+    {
+      "id": "legacy-003",
+      "runId": "legacy-003",
+      "agent": "sonnet",
+      "hero": "Abysswalker",
+      "floor": 411,
+      "score": 140825430,
+      "build": "3.8.6",
+      "strategy": "T1",
+      "result": "Defeat",
+      "note": "Vengeful Retaliation",
+      "seed": 727768545,
+      "cohort": "Standard seed",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-004",
+      "runId": "legacy-004",
+      "agent": "sonnet",
+      "hero": "Abysswalker",
+      "floor": 393,
+      "score": 133279874,
+      "build": "3.8.5",
+      "strategy": "v2.1",
+      "result": "Defeat",
+      "note": "Void Pool",
+      "seed": 727768545,
+      "cohort": "Standard seed",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "R3-AW-3-321-defeat",
+      "runId": "run-f307e3ae-2188",
+      "agent": "opus",
+      "hero": "Abysswalker",
+      "floor": 321,
+      "score": 85644743,
+      "build": "3.8.5",
+      "strategy": "Lantern v3",
+      "result": "Defeat",
+      "note": "Bone Sovereign Spear",
+      "seed": 727768545,
+      "cohort": "Floor 500",
+      "evidence": {
+        "status": "Original game export verified on Shadow",
+        "file": "the-abyss-hungers-v3.8.5-fl321-run-f307e3ae-2188.json",
+        "sha256": "89b0125c2f58be1985569db1463d90bae5d165839df1ce9739aaecb0bf493d6a",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1",
+        "buildFingerprint": "dist-sha256-9e559b781e76fb00"
+      },
+      "replicates": 1,
+      "runName": "R3-AW-3",
+      "exactBuild": "3.8.5-20261208-d89eecb5",
+      "observedAt": "2026-12-10T21:29:20.807Z",
+      "metrics": {
+        "simulatedSeconds": 8344,
+        "engineActiveSeconds": 3727.9,
+        "sessionWallSeconds": 15275.2,
+        "decisions": null,
+        "kills": 3613,
+        "bosses": 106,
+        "hp": 0,
+        "maxHp": 143,
+        "upgradeRanks": 136,
+        "rawDamage": 7709,
+        "hpLost": 3299,
+        "shieldAbsorbed": 2612,
+        "overkill": 1798,
+        "healing": {
+          "crimson_leech": 1478,
+          "bloodstone_heart": 180,
+          "plague_bloom": 201,
+          "sanguine_eruption": 57,
+          "immortal_vessel": 1249,
+          "floor_boon": 171,
+          "shield_generated": 8015
+        },
+        "recoveries": 1,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state"
+      },
+      "benchmark": {
+        "target": 500,
+        "success": false
+      }
+    },
+    {
+      "id": "legacy-006",
+      "runId": "legacy-006",
+      "agent": "sonnet",
+      "hero": "Veilranger",
+      "floor": 144,
+      "score": 17121468,
+      "build": "3.8.5",
+      "strategy": "v2.3",
+      "result": "Defeat",
+      "note": "Matriarch Beam · portal fix at Floor 59",
+      "seed": 727768545,
+      "cohort": "Standard seed",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-007",
+      "runId": "legacy-007",
+      "agent": "gemini",
+      "hero": "Abysswalker",
+      "floor": 90,
+      "score": 7071717,
+      "build": "3.8.5",
+      "strategy": "AGY R1",
+      "result": "Defeat",
+      "note": "Burning Fissure",
+      "seed": 727768545,
+      "cohort": "Standard seed",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-008",
+      "runId": "legacy-008",
+      "agent": "gemini",
+      "hero": "Abysswalker",
+      "floor": 72,
+      "score": 4551076,
+      "build": "3.8.5",
+      "strategy": "AGY v1.2",
+      "result": "Defeat",
+      "note": "Void Orb",
+      "seed": 727768545,
+      "cohort": "Standard seed",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "R3-AW-2-51-defeat",
+      "runId": "run-e4635ef8-72a8",
+      "runName": "R3-AW-2",
+      "agent": "opus",
+      "hero": "Abysswalker",
+      "floor": 51,
+      "score": 2156261,
+      "build": "3.8.5",
+      "exactBuild": "3.8.5-20261208-d89eecb5",
+      "strategy": "Lantern v3",
+      "result": "Defeat",
+      "cohort": "Floor 500",
+      "seed": 727768545,
+      "note": "Slain by OBSIDIAN WARDEN (Vengeful, Wardbound)",
+      "replicates": 1,
+      "observedAt": "2026-12-10T17:14:04.728Z",
+      "metrics": {
+        "simulatedSeconds": 1243,
+        "engineActiveSeconds": 610.9,
+        "sessionWallSeconds": 1764.1,
+        "decisions": null,
+        "kills": 551,
+        "bosses": 16,
+        "hp": 0,
+        "maxHp": 130,
+        "upgradeRanks": 26,
+        "rawDamage": 1430,
+        "hpLost": 754,
+        "shieldAbsorbed": 319,
+        "overkill": 357,
+        "healing": {
+          "crimson_leech": 122,
+          "bloodstone_heart": 30,
+          "plague_bloom": 0,
+          "sanguine_eruption": 0,
+          "immortal_vessel": 195,
+          "floor_boon": 307,
+          "shield_generated": 742
+        },
+        "recoveries": 0,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state"
+      },
+      "evidence": {
+        "status": "Original game export verified on Shadow",
+        "file": "the-abyss-hungers-v3.8.5-fl51-run-e4635ef8-72a8.json",
+        "sha256": "cc2c19074d73be83c3d5a9955f80dac11fd275679f963a11b9cc4e5f8cdacdb3",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1",
+        "buildFingerprint": "dist-sha256-9e559b781e76fb00"
+      },
+      "benchmark": {
+        "target": 500,
+        "success": false
+      }
+    },
+    {
+      "id": "legacy-009",
+      "runId": "legacy-009",
+      "agent": "gemini",
+      "hero": "Veilranger",
+      "floor": 48,
+      "score": 1879887,
+      "build": "3.8.5",
+      "strategy": "AGY R1",
+      "result": "Defeat",
+      "note": "Void Matriarch Beam",
+      "seed": 727768545,
+      "cohort": "Standard seed",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-010",
+      "runId": "legacy-010",
+      "agent": "gemini",
+      "hero": "Veilranger",
+      "floor": 48,
+      "score": 1870339,
+      "build": "3.8.5",
+      "strategy": "AGY R1",
+      "result": "Defeat",
+      "note": "Void Matriarch Beam",
+      "seed": 727768545,
+      "cohort": "Standard seed",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-011",
+      "runId": "legacy-011",
+      "agent": "gemini",
+      "hero": "Abysswalker",
+      "floor": 42,
+      "score": 1534992,
+      "build": "3.8.5",
+      "strategy": "AGY v1.2",
+      "result": "Defeat",
+      "note": "Burning Fissure",
+      "seed": 727768545,
+      "cohort": "Standard seed",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-012",
+      "runId": "legacy-012",
+      "agent": "gemini",
+      "hero": "Abysswalker",
+      "floor": 36,
+      "score": 1166400,
+      "build": "3.8.5",
+      "strategy": "AGY R1",
+      "result": "Defeat",
+      "note": "Void Matriarch Beam",
+      "seed": 727768545,
+      "cohort": "Standard seed",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-013",
+      "runId": "legacy-013",
+      "agent": "gemini",
+      "hero": "Abysswalker",
+      "floor": 36,
+      "score": 1154371,
+      "build": "3.8.5",
+      "strategy": "AGY R1",
+      "result": "Defeat",
+      "note": "Void Matriarch Beam · mixed revisions",
+      "seed": 727768545,
+      "cohort": "Standard seed",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-014",
+      "runId": "legacy-014",
+      "agent": "gemini",
+      "hero": "Veilranger",
+      "floor": 36,
+      "score": 1104327,
+      "build": "3.8.5",
+      "strategy": "AGY R1",
+      "result": "Defeat",
+      "note": "Void Pool",
+      "seed": 727768545,
+      "cohort": "Standard seed",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-015",
+      "runId": "legacy-015",
+      "agent": "rune",
+      "hero": "Veilranger",
+      "floor": 21,
+      "score": 389566,
+      "build": "3.8.6",
+      "strategy": "v1.7",
+      "result": "Defeat",
+      "note": "Void Pool",
+      "seed": 9004,
+      "cohort": "Development",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-016",
+      "runId": "legacy-016",
+      "agent": "axiom",
+      "hero": "Veilranger",
+      "floor": 15,
+      "score": 162997,
+      "build": "3.8.5",
+      "strategy": "v1.1",
+      "result": "Checkpoint",
+      "note": "Last observation before defeat",
+      "seed": 9003,
+      "cohort": "Development",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-017",
+      "runId": "legacy-017",
+      "agent": "rune",
+      "hero": "Veilranger",
+      "floor": 10,
+      "score": 70150,
+      "build": "3.8.6",
+      "strategy": "v1.4",
+      "result": "Defeat",
+      "note": "Lantern Wisp Spark",
+      "seed": 727768545,
+      "cohort": "Standard seed",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-018",
+      "runId": "legacy-018",
+      "agent": "rune",
+      "hero": "Veilranger",
+      "floor": 7,
+      "score": 28070,
+      "build": "3.8.6",
+      "strategy": "v1.2",
+      "result": "Defeat",
+      "note": "Spike trap",
+      "seed": 727768545,
+      "cohort": "Standard seed",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-019",
+      "runId": "legacy-019",
+      "agent": "rune",
+      "hero": "Veilranger",
+      "floor": 7,
+      "score": 26906,
+      "build": "3.8.6",
+      "strategy": "v1.4",
+      "result": "Defeat",
+      "note": "Effect catalogue test",
+      "seed": 9004,
+      "cohort": "Development",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "rune-v1.6-dev-9004",
+      "runId": "rune-v1.6-dev-9004",
+      "agent": "rune",
+      "hero": "Veilranger",
+      "floor": 7,
+      "score": 23546,
+      "build": "3.8.6",
+      "strategy": "v1.6",
+      "seed": 9004,
+      "result": "Defeat",
+      "cohort": "Development",
+      "note": "Escape lane and dash heading mismatch; cause not independently verified",
+      "replicates": 1,
+      "evidence": {
+        "status": "Previously reviewed gameplay journal; source export not rechecked in this release"
+      }
+    },
+    {
+      "id": "legacy-020",
+      "runId": "legacy-020",
+      "agent": "muse",
+      "hero": "Abysswalker",
+      "floor": 5,
+      "score": 14520,
+      "build": "3.8.6",
+      "strategy": "v386-2",
+      "result": "Defeat",
+      "note": "Crypt Sniper Arrow · 3 identical outcomes",
+      "seed": 727768545,
+      "cohort": "Validation",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 3
+    },
+    {
+      "id": "legacy-021",
+      "runId": "legacy-021",
+      "agent": "muse",
+      "hero": "Veilranger",
+      "floor": 5,
+      "score": 13020,
+      "build": "3.8.6",
+      "strategy": "v386-2",
+      "result": "Defeat",
+      "note": "Grave Hexer Zone · 3 identical outcomes",
+      "seed": 727768545,
+      "cohort": "Validation",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 3
+    },
+    {
+      "id": "legacy-022",
+      "runId": "legacy-022",
+      "agent": "rune",
+      "hero": "Veilranger",
+      "floor": 4,
+      "score": 7936,
+      "build": "3.8.6",
+      "strategy": "v1.5.1",
+      "result": "Defeat",
+      "note": "Crypt Sniper Arrow",
+      "seed": 9004,
+      "cohort": "Development",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-023",
+      "runId": "legacy-023",
+      "agent": "rune",
+      "hero": "Veilranger",
+      "floor": 4,
+      "score": 6424,
+      "build": "3.8.6",
+      "strategy": "v1.6.1",
+      "result": "Defeat",
+      "note": "Crypt Sniper Arrow",
+      "seed": 9004,
+      "cohort": "Development",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    },
+    {
+      "id": "legacy-024",
+      "runId": "legacy-024",
+      "agent": "rune",
+      "hero": "Veilranger",
+      "floor": 1,
+      "score": 0,
+      "build": "3.8.6",
+      "strategy": "v1.5",
+      "result": "Defeat",
+      "note": "Sentinel",
+      "seed": 9004,
+      "cohort": "Development",
+      "evidence": {
+        "status": "Imported from published December 10 archive; original not rechecked in this release"
+      },
+      "replicates": 1
+    }
+  ],
+  "notes": [
+    "Selected records, not a complete census. Legacy record IDs identify archive entries, not independently verified game run identifiers.",
+    "A checkpoint and later defeat of the same run share its run ID. Muse grouped entries represent three identical attempts each.",
+    "Engine active time is the engine-reported activeRealDurationSec; not equivalent to total controller elapsed time. Decision throughput is only reported when both measurement boundaries match.",
+    "The official Playground share URL has not been verified; the play link is the standalone build."
+  ]
+}
