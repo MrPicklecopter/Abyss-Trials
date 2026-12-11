@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-11T00:48:41.379Z",
+  "snapshot": "2026-12-11T14:41:22.498Z",
   "agents": [
     {
       "id": "opus",
@@ -81,7 +81,7 @@
         },
         {
           "title": "What changed in round two",
-          "text": "Two completed melee attempts in the round-two report reached Floors 72 and 42. A Void Orb ended the first and a Burning Fissure ended the second. The repeat appearance of the fissure makes it worth checking the exact circumstances before declaring the problem solved. The round was incomplete at the recorded cutoff."
+          "text": "Two completed melee attempts reached Floors 72 and 42, ending to a Void Orb and Burning Fissure. The third reached Floor 290 with 70,243,678 points in a dated original game export, 143/143 HP and 2 recoveries. The round remains incomplete; all three ranged attempts were pending in the runner snapshot. The repeated fissure defeat shows the hazard problem is not fully solved."
         }
       ],
       "sourceNote": "AGY round-one forensic audit · Round-two analysis and results · agy-dual-v1.2.0"
@@ -110,6 +110,10 @@
         {
           "title": "The enemy vanished",
           "text": "All 967 shots in v1.7 had two checked exits. Median firing distance grew from 6.71 to 8.25 units while dash was recharging. Then HP fell from 85 to 34 on Floor 19 and to 4 on Floor 20. On Floor 21 the boss disappeared from view. Navigation took over and walked into a visible Void Pool. The next test should keep checking hazards even when no foe is visible."
+        },
+        {
+          "title": "Threat calibration and imminent circles",
+          "text": "Experimental revisions v1.7.2 through v1.8.3 use development seed 9004, not the standard benchmark. The v1.8.3 export records defeat on Floor 19 by an Unyielding Brute. The circle audit shows repeated planned walking escapes with almost no actual movement shortly before the fatal hit; wall constraints and actual trajectory execution warrant further investigation."
         }
       ],
       "sourceNote": "Gameplay journal · Upgrade effect catalogue · v1.7 development run · 468 verified exports"
@@ -915,6 +919,438 @@
         "status": "Imported from published December 10 archive; original not rechecked in this release"
       },
       "replicates": 1
+    },
+    {
+      "id": "AGY-R2-AW-3-290-checkpoint",
+      "runId": "run-0e9cd44d-f3f9",
+      "runName": "AGY-R2-AW-3",
+      "agent": "gemini",
+      "hero": "Abysswalker",
+      "floor": 290,
+      "score": 70243678,
+      "build": "3.8.5",
+      "strategy": "AGY v1.2",
+      "result": "Checkpoint",
+      "cohort": "Standard seed",
+      "seed": 727768545,
+      "note": "Dated game export; not a defeat or confirmed live status",
+      "replicates": 1,
+      "observedAt": "2026-12-11T14:41:19.035Z",
+      "metrics": {
+        "simulatedSeconds": 10962.7,
+        "engineActiveSeconds": 4231.2,
+        "sessionWallSeconds": 130262.6,
+        "kills": 3333,
+        "bosses": 96,
+        "hp": 143,
+        "maxHp": 143,
+        "rawDamage": 3147,
+        "hpLost": 1318,
+        "shieldAbsorbed": 1424,
+        "overkill": 405,
+        "healing": {
+          "crimson_leech": 787,
+          "bloodstone_heart": 168,
+          "plague_bloom": 66,
+          "sanguine_eruption": 31,
+          "immortal_vessel": 304,
+          "floor_boon": 130,
+          "shield_generated": 4857
+        },
+        "recoveries": 2,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state"
+      },
+      "evidence": {
+        "status": "Original game export verified on Shadow",
+        "file": "the-abyss-hungers-v3.8.5-fl290-run-0e9cd44d-f3f9-live-14-41-19.json",
+        "sha256": "99af16a0650d48f9d7a8178c71c204da882410b6f6695efb4f028fb2fe9d1ba2",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1"
+      }
+    },
+    {
+      "id": "AGY-R2-AW-3-290-batch-65700",
+      "runId": "run-0e9cd44d-f3f9",
+      "runName": "AGY-R2-AW-3",
+      "agent": "gemini",
+      "hero": "Abysswalker",
+      "floor": 290,
+      "score": 70216998,
+      "build": "3.8.5",
+      "strategy": "AGY v1.2",
+      "result": "Checkpoint",
+      "cohort": "Standard seed",
+      "seed": 727768545,
+      "note": "Batch state checkpoint; not an original game export",
+      "replicates": 1,
+      "observedAt": "2026-12-11T14:41:19.540Z",
+      "metrics": {
+        "decisions": 65700,
+        "accepted": 65700,
+        "rejected": 0,
+        "recoveries": 2,
+        "exports": 1590
+      },
+      "evidence": {
+        "status": "Local runner batch-state summary; original export not matched to this exact checkpoint"
+      }
+    },
+    {
+      "id": "R3-VR-1B-500-checkpoint",
+      "runId": "run-5e77758a-cbd3",
+      "runName": "R3-VR-1B",
+      "agent": "opus",
+      "hero": "Veilranger",
+      "floor": 500,
+      "score": 228772203,
+      "build": "3.8.5",
+      "strategy": "Lantern v3",
+      "result": "Checkpoint",
+      "cohort": "Floor 500",
+      "seed": 727768545,
+      "note": "Floor-500 benchmark boundary; not a defeat.",
+      "replicates": 1,
+      "observedAt": "2026-12-11T01:45:05.872Z",
+      "metrics": {
+        "simulatedSeconds": 21984.6,
+        "engineActiveSeconds": 4627.9,
+        "sessionWallSeconds": 17200.9,
+        "kills": 5826,
+        "bosses": 166,
+        "hp": 136,
+        "maxHp": 136,
+        "rawDamage": 3341,
+        "hpLost": 1208,
+        "shieldAbsorbed": 1211,
+        "overkill": 922,
+        "healing": {
+          "crimson_leech": 672,
+          "bloodstone_heart": 180,
+          "plague_bloom": 105,
+          "sanguine_eruption": 44,
+          "immortal_vessel": 387,
+          "floor_boon": 0,
+          "shield_generated": 8312
+        },
+        "recoveries": 2,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state"
+      },
+      "evidence": {
+        "status": "Original game export verified on Shadow",
+        "file": "the-abyss-hungers-v3.8.5-fl500-run-5e77758a-cbd3.json",
+        "sha256": "93f31d7c4297b8e35f4d5ed0e462f9ea6c762d61181b1bffd2ce12e14147d11a",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1"
+      },
+      "benchmark": {
+        "target": 500,
+        "success": true,
+        "censored": true
+      }
+    },
+    {
+      "id": "R3-VR-2-420-checkpoint",
+      "runId": "run-7c1b725e-fbb5",
+      "runName": "R3-VR-2",
+      "agent": "opus",
+      "hero": "Veilranger",
+      "floor": 420,
+      "score": 157203634,
+      "build": "3.8.5",
+      "strategy": "Lantern v3",
+      "result": "Checkpoint",
+      "cohort": "Floor 500",
+      "seed": 727768545,
+      "note": "Dated game export; not a defeat or confirmed live status",
+      "replicates": 1,
+      "observedAt": "2026-12-11T05:24:58.725Z",
+      "metrics": {
+        "simulatedSeconds": 18343.1,
+        "engineActiveSeconds": 3962.8,
+        "sessionWallSeconds": 13176.8,
+        "kills": 4875,
+        "bosses": 139,
+        "hp": 136,
+        "maxHp": 136,
+        "rawDamage": 4357,
+        "hpLost": 1554,
+        "shieldAbsorbed": 1522,
+        "overkill": 1281,
+        "healing": {
+          "crimson_leech": 857,
+          "bloodstone_heart": 180,
+          "plague_bloom": 70,
+          "sanguine_eruption": 88,
+          "immortal_vessel": 430,
+          "floor_boon": 109,
+          "shield_generated": 8346
+        },
+        "recoveries": 1,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state"
+      },
+      "evidence": {
+        "status": "Original game export verified on Shadow",
+        "file": "claude-opus-5-5_v3.8.5_veilranger_lantern-vr-v3_s727768545_R3-VR-2_snap2287-d93700.json",
+        "sha256": "2c2c412d21873dacb4adb4e493ab06815373a32ccacd07ece3d7c795d58993de",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1"
+      }
+    },
+    {
+      "id": "Rune-v1.7.2-dev-9004-20-defeat",
+      "runId": "run-9a807342-219b",
+      "runName": "Rune-v1.7.2-dev-9004",
+      "agent": "rune",
+      "hero": "Veilranger",
+      "floor": 20,
+      "score": 329246,
+      "build": "3.8.6",
+      "strategy": "v1.7.2",
+      "result": "Defeat",
+      "cohort": "Development",
+      "seed": 9004,
+      "note": "Slain by STALKER",
+      "replicates": 1,
+      "observedAt": "2026-12-11T01:31:40.117Z",
+      "metrics": {
+        "simulatedSeconds": 1525.8,
+        "engineActiveSeconds": 375.1,
+        "sessionWallSeconds": 1135.3,
+        "kills": 200,
+        "bosses": 6,
+        "hp": 0,
+        "maxHp": 85,
+        "rawDamage": 268,
+        "hpLost": 174,
+        "shieldAbsorbed": 81,
+        "overkill": 13,
+        "healing": {
+          "crimson_leech": 29,
+          "bloodstone_heart": 0,
+          "plague_bloom": 0,
+          "sanguine_eruption": 0,
+          "immortal_vessel": 0,
+          "floor_boon": 60,
+          "shield_generated": 285
+        },
+        "recoveries": 0,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state"
+      },
+      "evidence": {
+        "status": "Original game export verified on Shadow",
+        "file": "rune__v3.8.6__veilranger__rune-v1.7.2-hazard-navigation__seed-9004__vr-386-dev9004-hazard-a__run-9a807342-219b__00383__game_over.json",
+        "sha256": "fb63b782ea7dc4c00f3b1f6bcfe83e484873376f28d37a6657ea36e1223d8020",
+        "protocol": "1.3.0",
+        "engine": "r3f-rapier-60hz-v1"
+      }
+    },
+    {
+      "id": "Rune-v1.8-dev-9004-13-defeat",
+      "runId": "run-5fa17043-8ea2",
+      "runName": "Rune-v1.8-dev-9004",
+      "agent": "rune",
+      "hero": "Veilranger",
+      "floor": 13,
+      "score": 130266,
+      "build": "3.8.6",
+      "strategy": "v1.8",
+      "result": "Defeat",
+      "cohort": "Development",
+      "seed": 9004,
+      "note": "Lantern Wisp Spark",
+      "replicates": 1,
+      "observedAt": "2026-12-11T01:49:07.886Z",
+      "metrics": {
+        "simulatedSeconds": 727.8,
+        "engineActiveSeconds": 170.6,
+        "sessionWallSeconds": 566.7,
+        "kills": 121,
+        "bosses": 4,
+        "hp": 0,
+        "maxHp": 85,
+        "rawDamage": 247,
+        "hpLost": 121,
+        "shieldAbsorbed": 96,
+        "overkill": 30,
+        "healing": {
+          "crimson_leech": 36,
+          "bloodstone_heart": 0,
+          "plague_bloom": 0,
+          "sanguine_eruption": 0,
+          "immortal_vessel": 0,
+          "floor_boon": 0,
+          "shield_generated": 166
+        },
+        "recoveries": 0,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state"
+      },
+      "evidence": {
+        "status": "Original game export verified on Shadow",
+        "file": "rune__v3.8.6__veilranger__rune-v1.8-proactive-position__seed-9004__vr-386-dev9004-position-a__run-5fa17043-8ea2__00171__game_over.json",
+        "sha256": "49ec84737b3c8649e4f69f020202ffb54bbb2120071f2e4f6bf73fc17e1afdaa",
+        "protocol": "1.3.0",
+        "engine": "r3f-rapier-60hz-v1"
+      }
+    },
+    {
+      "id": "Rune-v1.8.1-dev-9004-15-defeat",
+      "runId": "run-1236aeda-aadb",
+      "runName": "Rune-v1.8.1-dev-9004",
+      "agent": "rune",
+      "hero": "Veilranger",
+      "floor": 15,
+      "score": 179416,
+      "build": "3.8.6",
+      "strategy": "v1.8.1",
+      "result": "Defeat",
+      "cohort": "Development",
+      "seed": 9004,
+      "note": "Slain by OBSIDIAN WARDEN (Spellbound, Unyielding)",
+      "replicates": 1,
+      "observedAt": "2026-12-11T02:32:05.686Z",
+      "metrics": {
+        "simulatedSeconds": 1013.2,
+        "engineActiveSeconds": 221.4,
+        "sessionWallSeconds": 750.6,
+        "kills": 148,
+        "bosses": 4,
+        "hp": 0,
+        "maxHp": 85,
+        "rawDamage": 262,
+        "hpLost": 173,
+        "shieldAbsorbed": 47,
+        "overkill": 42,
+        "healing": {
+          "crimson_leech": 36,
+          "bloodstone_heart": 0,
+          "plague_bloom": 0,
+          "sanguine_eruption": 0,
+          "immortal_vessel": 0,
+          "floor_boon": 52,
+          "shield_generated": 166
+        },
+        "recoveries": 0,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state"
+      },
+      "evidence": {
+        "status": "Original game export verified on Shadow",
+        "file": "rune__v3.8.6__veilranger__rune-v1.8.1-projectile-trajectory__seed-9004__vr-386-dev9004-projectile-a__run-1236aeda-aadb__00242__game_over.json",
+        "sha256": "5d31b69b4c26e76d9885e2b0ae3233ec88720e3a815ff848961b9178ceb0912a",
+        "protocol": "1.3.0",
+        "engine": "r3f-rapier-60hz-v1"
+      }
+    },
+    {
+      "id": "Rune-v1.8.2-dev-9004-10-defeat",
+      "runId": "run-f03d6d8f-70cd",
+      "runName": "Rune-v1.8.2-dev-9004",
+      "agent": "rune",
+      "hero": "Veilranger",
+      "floor": 10,
+      "score": 70506,
+      "build": "3.8.6",
+      "strategy": "v1.8.2",
+      "result": "Defeat",
+      "cohort": "Development",
+      "seed": 9004,
+      "note": "Slain by BRUTE",
+      "replicates": 1,
+      "observedAt": "2026-12-11T03:06:45.239Z",
+      "metrics": {
+        "simulatedSeconds": 625.4,
+        "engineActiveSeconds": 135.7,
+        "sessionWallSeconds": 473.3,
+        "kills": 90,
+        "bosses": 3,
+        "hp": 0,
+        "maxHp": 85,
+        "rawDamage": 120,
+        "hpLost": 85,
+        "shieldAbsorbed": 0,
+        "overkill": 35,
+        "healing": {
+          "crimson_leech": 0,
+          "bloodstone_heart": 0,
+          "plague_bloom": 0,
+          "sanguine_eruption": 0,
+          "immortal_vessel": 0,
+          "floor_boon": 0,
+          "shield_generated": 106
+        },
+        "recoveries": 0,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state"
+      },
+      "evidence": {
+        "status": "Original game export verified on Shadow",
+        "file": "rune__v3.8.6__veilranger__rune-v1.8.2-threat-calibration__seed-9004__vr-386-dev9004-calibration-a__run-f03d6d8f-70cd__00150__game_over.json",
+        "sha256": "f99d0ebd7f6ba69b99f99aa847bbfde1d1455908cd256e3f439f71190c87837d",
+        "protocol": "1.3.0",
+        "engine": "r3f-rapier-60hz-v1"
+      }
+    },
+    {
+      "id": "Rune-v1.8.3-dev-9004-19-defeat",
+      "runId": "run-8ad8d76c-2cc6",
+      "runName": "Rune-v1.8.3-dev-9004",
+      "agent": "rune",
+      "hero": "Veilranger",
+      "floor": 19,
+      "score": 311676,
+      "build": "3.8.6",
+      "strategy": "v1.8.3",
+      "result": "Defeat",
+      "cohort": "Development",
+      "seed": 9004,
+      "note": "Slain by BRUTE (Unyielding)",
+      "replicates": 1,
+      "observedAt": "2026-12-11T07:20:37.769Z",
+      "metrics": {
+        "simulatedSeconds": 1407.5,
+        "engineActiveSeconds": 269.4,
+        "sessionWallSeconds": 762.6,
+        "kills": 192,
+        "bosses": 6,
+        "hp": 0,
+        "maxHp": 85,
+        "rawDamage": 282,
+        "hpLost": 166,
+        "shieldAbsorbed": 77,
+        "overkill": 39,
+        "healing": {
+          "crimson_leech": 31,
+          "bloodstone_heart": 0,
+          "plague_bloom": 0,
+          "sanguine_eruption": 0,
+          "immortal_vessel": 0,
+          "floor_boon": 50,
+          "shield_generated": 281
+        },
+        "recoveries": 0,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state"
+      },
+      "evidence": {
+        "status": "Original game export verified on Shadow",
+        "file": "rune__v3.8.6__veilranger__rune-v1.8.3-imminent-circles__seed-9004__vr-386-dev9004-circles-a__run-8ad8d76c-2cc6__00350__game_over.json",
+        "sha256": "c07ddcf35dd772a20bd8d5288b3cd6e683885a8032968c0252e705da062e793c",
+        "protocol": "1.3.0",
+        "engine": "r3f-rapier-60hz-v1"
+      }
     }
   ],
   "notes": [
