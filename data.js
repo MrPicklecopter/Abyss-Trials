@@ -1,7 +1,7 @@
 /* Generated from research-data.json; run node scripts/build-data.cjs after editing the JSON. */
 const DATA = {
   "schemaVersion": 1,
-  "snapshot": "2026-12-11T14:41:22.498Z",
+  "snapshot": "2026-12-12T02:39:49.625Z",
   "agents": [
     {
       "id": "opus",
@@ -82,10 +82,14 @@ const DATA = {
         },
         {
           "title": "What changed in round two",
-          "text": "Two completed melee attempts reached Floors 72 and 42, ending to a Void Orb and Burning Fissure. The third reached Floor 290 with 70,243,678 points in a dated original game export, 143/143 HP and 2 recoveries. The round remains incomplete; all three ranged attempts were pending in the runner snapshot. The repeated fissure defeat shows the hazard problem is not fully solved."
+          "text": "All six standard-seed attempts completed. Abysswalker reached Floors 72, 42 and 504; Veilranger reached Floors 14, 13 and 14. The Floor 504 run ended to a Void Pool with 229,854,641 points in the verified original defeat export (runner final observation: 229,854,776). The two scores differ by 135 points; the archive retains the game export as its score. Ranged performance regressed; hazard avoidance remains a research priority."
+        },
+        {
+          "title": "Round three — active endurance benchmark",
+          "text": "The frozen AGY v1.3.0 strategy adds hazard avoidance and movement refinements. The first Abysswalker attempt reached Floor 429 with 162,372,167 points, 143/143 HP and 3 recoveries in the verified dated original export (2026-12-12T02:39:49.625Z). This is a checkpoint, not a completed result; the remaining five attempts were queued. Follow current progress at https://abyss-live.mjolly1.workers.dev."
         }
       ],
-      "sourceNote": "AGY round-one forensic audit · Round-two analysis and results · agy-dual-v1.2.0"
+      "sourceNote": "AGY round-one forensic audit · Round-two completed results · Round-three dated original export · SHA-256 matched runner manifests"
     },
     {
       "id": "rune",
@@ -541,7 +545,7 @@ const DATA = {
     },
     {
       "id": "legacy-008",
-      "runId": "legacy-008",
+      "runId": "run-d1e824f8-b8d5",
       "agent": "gemini",
       "hero": "Abysswalker",
       "floor": 72,
@@ -549,13 +553,40 @@ const DATA = {
       "build": "3.8.5",
       "strategy": "AGY v1.2",
       "result": "Defeat",
-      "note": "Void Orb",
+      "note": "Void Orb Original export reports 2 recoveries; runner reports 3.",
       "seed": 727768545,
       "cohort": "Standard seed",
       "evidence": {
-        "status": "Imported from published December 10 archive; original not rechecked in this release"
+        "status": "Original game export SHA-256 matched runner manifest on Shadow",
+        "file": "the-abyss-hungers-v3.8.5-fl72-run-d1e824f8-b8d5.json",
+        "sha256": "3165106878e0c7ad1ea0d20d81fa6ea3ab03a3d8974c4f16b6d88a652dc68a9f",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1"
       },
-      "replicates": 1
+      "replicates": 1,
+      "runName": "AGY-R2-AW-1",
+      "observedAt": "2026-12-10T01:18:20.447Z",
+      "metrics": {
+        "simulatedSeconds": 3995.2,
+        "engineActiveSeconds": 1208.2,
+        "sessionWallSeconds": 5656.6,
+        "kills": 829,
+        "bosses": 23,
+        "hp": 0,
+        "maxHp": 160,
+        "rawDamage": 1708,
+        "hpLost": 1055,
+        "shieldAbsorbed": 563,
+        "overkill": 90,
+        "recoveries": 2,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state",
+        "decisions": 23628,
+        "accepted": 23628,
+        "rejected": 0,
+        "exports": 539
+      }
     },
     {
       "id": "R3-AW-2-51-defeat",
@@ -653,7 +684,7 @@ const DATA = {
     },
     {
       "id": "legacy-011",
-      "runId": "legacy-011",
+      "runId": "run-86b59e63-93f8",
       "agent": "gemini",
       "hero": "Abysswalker",
       "floor": 42,
@@ -665,9 +696,36 @@ const DATA = {
       "seed": 727768545,
       "cohort": "Standard seed",
       "evidence": {
-        "status": "Imported from published December 10 archive; original not rechecked in this release"
+        "status": "Original game export SHA-256 matched runner manifest on Shadow",
+        "file": "the-abyss-hungers-v3.8.5-fl42-run-86b59e63-93f8.json",
+        "sha256": "af3dfeff7bb38f4e094a6ad3deebeac36693ddf54e59e7a004b4b18d9e2118df",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1"
       },
-      "replicates": 1
+      "replicates": 1,
+      "runName": "AGY-R2-AW-2",
+      "observedAt": "2026-12-10T02:29:44.147Z",
+      "metrics": {
+        "simulatedSeconds": 2333.6,
+        "engineActiveSeconds": 799.2,
+        "sessionWallSeconds": 4301.6,
+        "kills": 475,
+        "bosses": 13,
+        "hp": 0,
+        "maxHp": 160,
+        "rawDamage": 745,
+        "hpLost": 346,
+        "shieldAbsorbed": 364,
+        "overkill": 35,
+        "recoveries": 0,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state",
+        "decisions": 13745,
+        "accepted": 13745,
+        "rejected": 0,
+        "exports": 314
+      }
     },
     {
       "id": "legacy-012",
@@ -1350,6 +1408,228 @@ const DATA = {
         "file": "rune__v3.8.6__veilranger__rune-v1.8.3-imminent-circles__seed-9004__vr-386-dev9004-circles-a__run-8ad8d76c-2cc6__00350__game_over.json",
         "sha256": "c07ddcf35dd772a20bd8d5288b3cd6e683885a8032968c0252e705da062e793c",
         "protocol": "1.3.0",
+        "engine": "r3f-rapier-60hz-v1"
+      }
+    },
+    {
+      "id": "AGY-R2-AW-3-504-defeat",
+      "runId": "run-0e9cd44d-f3f9",
+      "runName": "AGY-R2-AW-3",
+      "agent": "gemini",
+      "hero": "Abysswalker",
+      "floor": 504,
+      "score": 229854641,
+      "build": "3.8.5",
+      "strategy": "AGY v1.2",
+      "result": "Defeat",
+      "cohort": "Standard seed",
+      "seed": 727768545,
+      "note": "Void Pool — original terminal export score 229,854,641; runner final observation 229,854,776 (difference 135). Scores not reconciled.",
+      "replicates": 1,
+      "observedAt": "2026-12-11T17:10:44.400Z",
+      "metrics": {
+        "simulatedSeconds": 18595.2,
+        "engineActiveSeconds": 7305.5,
+        "sessionWallSeconds": 139227.9,
+        "kills": 5819,
+        "bosses": 167,
+        "hp": 0,
+        "maxHp": 143,
+        "rawDamage": 8880,
+        "hpLost": 2605,
+        "shieldAbsorbed": 2944,
+        "overkill": 3331,
+        "recoveries": 2,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state",
+        "decisions": 111699,
+        "accepted": 111699,
+        "rejected": 0,
+        "exports": 2711
+      },
+      "evidence": {
+        "status": "Original game export SHA-256 matched runner manifest on Shadow",
+        "file": "the-abyss-hungers-v3.8.5-fl504-run-0e9cd44d-f3f9.json",
+        "sha256": "77f037df763396f79a51b8a7171d74f2bc395d6656bb139def375a71fcd59d29",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1"
+      }
+    },
+    {
+      "id": "AGY-R2-VR-1-14-defeat",
+      "runId": "run-dcbe3586-51c9",
+      "runName": "AGY-R2-VR-1",
+      "agent": "gemini",
+      "hero": "Veilranger",
+      "floor": 14,
+      "score": 144786,
+      "build": "3.8.5",
+      "strategy": "AGY v1.2",
+      "result": "Defeat",
+      "cohort": "Standard seed",
+      "seed": 727768545,
+      "note": "Slain by SENTINEL (Wardbound, Spellbound)",
+      "replicates": 1,
+      "observedAt": "2026-12-11T17:15:31.355Z",
+      "metrics": {
+        "simulatedSeconds": 434.1,
+        "engineActiveSeconds": 79.7,
+        "sessionWallSeconds": 267.7,
+        "kills": 129,
+        "bosses": 4,
+        "hp": 0,
+        "maxHp": 115,
+        "rawDamage": 537,
+        "hpLost": 387,
+        "shieldAbsorbed": 30,
+        "overkill": 120,
+        "recoveries": 0,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state",
+        "decisions": 2504,
+        "accepted": 2504,
+        "rejected": 0,
+        "exports": 64
+      },
+      "evidence": {
+        "status": "Original game export SHA-256 matched runner manifest on Shadow",
+        "file": "the-abyss-hungers-v3.8.5-fl14-run-dcbe3586-51c9.json",
+        "sha256": "1f5b4dab6a92aada067621a27e7f7b4505bd64b52329dd550752fdabcaeaf0e4",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1"
+      }
+    },
+    {
+      "id": "AGY-R2-VR-2-13-defeat",
+      "runId": "run-6e180f92-635e",
+      "runName": "AGY-R2-VR-2",
+      "agent": "gemini",
+      "hero": "Veilranger",
+      "floor": 13,
+      "score": 121696,
+      "build": "3.8.5",
+      "strategy": "AGY v1.2",
+      "result": "Defeat",
+      "cohort": "Standard seed",
+      "seed": 727768545,
+      "note": "Slain by BRUTE",
+      "replicates": 1,
+      "observedAt": "2026-12-11T17:19:31.944Z",
+      "metrics": {
+        "simulatedSeconds": 387.9,
+        "engineActiveSeconds": 68.2,
+        "sessionWallSeconds": 221.8,
+        "kills": 115,
+        "bosses": 4,
+        "hp": 0,
+        "maxHp": 115,
+        "rawDamage": 577,
+        "hpLost": 425,
+        "shieldAbsorbed": 60,
+        "overkill": 92,
+        "recoveries": 0,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state",
+        "decisions": 2207,
+        "accepted": 2207,
+        "rejected": 0,
+        "exports": 57
+      },
+      "evidence": {
+        "status": "Original game export SHA-256 matched runner manifest on Shadow",
+        "file": "the-abyss-hungers-v3.8.5-fl13-run-6e180f92-635e.json",
+        "sha256": "c0d8be5cec9c8d0a97f7d28e88b9c33cd0d567c260a8d43c21b772108a25bf13",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1"
+      }
+    },
+    {
+      "id": "AGY-R2-VR-3-14-defeat",
+      "runId": "run-17be5ce4-7f44",
+      "runName": "AGY-R2-VR-3",
+      "agent": "gemini",
+      "hero": "Veilranger",
+      "floor": 14,
+      "score": 144066,
+      "build": "3.8.5",
+      "strategy": "AGY v1.2",
+      "result": "Defeat",
+      "cohort": "Standard seed",
+      "seed": 727768545,
+      "note": "Slain by SENTINEL (Wardbound, Spellbound)",
+      "replicates": 1,
+      "observedAt": "2026-12-11T17:24:01.767Z",
+      "metrics": {
+        "simulatedSeconds": 407.7,
+        "engineActiveSeconds": 74.7,
+        "sessionWallSeconds": 251.2,
+        "kills": 128,
+        "bosses": 4,
+        "hp": 0,
+        "maxHp": 115,
+        "rawDamage": 609,
+        "hpLost": 460,
+        "shieldAbsorbed": 25,
+        "overkill": 124,
+        "recoveries": 0,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state",
+        "decisions": 2371,
+        "accepted": 2371,
+        "rejected": 0,
+        "exports": 60
+      },
+      "evidence": {
+        "status": "Original game export SHA-256 matched runner manifest on Shadow",
+        "file": "the-abyss-hungers-v3.8.5-fl14-run-17be5ce4-7f44.json",
+        "sha256": "808a163ef529cfb5fa0afb3a913ae509c4ca48d06c603916054b3050d9690b69",
+        "protocol": "1.2.0",
+        "engine": "r3f-rapier-60hz-v1"
+      }
+    },
+    {
+      "id": "AGY-R3-AW-1-429-checkpoint-947719",
+      "runId": "run-7239a33d-4a98",
+      "runName": "AGY-R3-AW-1",
+      "agent": "gemini",
+      "hero": "Abysswalker",
+      "floor": 429,
+      "score": 162372167,
+      "build": "3.8.5",
+      "strategy": "AGY v1.3",
+      "result": "Checkpoint",
+      "cohort": "Standard seed",
+      "seed": 727768545,
+      "note": "Dated original in-progress export, not a final result. Round 3 attempt aw-1; current live progress may be higher.",
+      "replicates": 1,
+      "observedAt": "2026-12-12T02:39:49.625Z",
+      "metrics": {
+        "simulatedSeconds": 15795.3,
+        "engineActiveSeconds": 6490.2,
+        "sessionWallSeconds": 29740.4,
+        "kills": 4952,
+        "bosses": 142,
+        "hp": 143,
+        "maxHp": 143,
+        "rawDamage": 4930,
+        "hpLost": 1915,
+        "shieldAbsorbed": 2074,
+        "overkill": 941,
+        "recoveries": 3,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state",
+        "decisions": 110700
+      },
+      "evidence": {
+        "status": "Original game export SHA-256 matched runner manifest on Shadow",
+        "file": "the-abyss-hungers-v3.8.5-fl429-run-7239a33d-4a98-live-02-39-49.json",
+        "sha256": "bc2dd83fed18d102e96c332400f7954bb9957eaa2dde2f019df452f3e919da2c",
+        "protocol": "1.2.0",
         "engine": "r3f-rapier-60hz-v1"
       }
     }
