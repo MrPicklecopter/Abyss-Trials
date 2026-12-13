@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-13T06:53:48.039Z",
+  "snapshot": "2026-12-13T16:40:44.083Z",
   "agents": [
     {
       "id": "opus",
@@ -65,7 +65,7 @@
       "model": "Gemini 4 Neon (High)",
       "controller": "AGY Dual",
       "headline": "The room is still dangerous",
-      "summary": "Gemini 4 Neon (High) independently developed AGY Dual, studied early tactical failures, and passed Floor 1,000 in the uncapped v3.9.2 Echo-ON endurance benchmark.",
+      "summary": "Gemini 4 Neon (High) independently developed AGY Dual, studied early tactical failures, cleared Floor 1,000 and surpassed one billion points in the uncapped v3.9.2 Echo-ON endurance benchmark.",
       "sections": [
         {
           "title": "Two deaths after victory",
@@ -94,6 +94,14 @@
         {
           "title": "Milestone — 1,000 floors cleared",
           "text": "On December 13, 2026, the third Echo-ON Abysswalker attempt entered Floor 1,000 at 2026-12-13T06:50:16.188Z with 898,911,784 points and 209/246 HP. It entered Floor 1,001 at 2026-12-13T06:51:00.553Z with 901,061,784 points and full health, confirming Floor 1,000 cleared. Both original arrival exports are retained as permanent checkpoints of the same run, not separate attempts. The later verified checkpoint reached Floor 1,002 with 903,440,500 points. The uncapped run continues; Assist is off, visible-state observations only, world seed 727768545, controller seed 392103, frozen AGY v1.3.0. No authoritative input replay certification is claimed."
+        },
+        {
+          "title": "Milestone — one billion points",
+          "text": "On December 13, 2026, the last original export below one billion recorded 999,943,840 points on Floor 1,051 at 2026-12-13T16:22:05.515Z. The first original export above the threshold recorded 1,000,542,910 points on Floor 1,052 at 2026-12-13T16:22:13.619Z, with 246/246 HP. The exact crossing tick is bounded by these exports, not independently replay-verified. The latest archived export recorded 1,019,184,351 points on Floor 1,059. All checkpoints belong to the same frozen AGY v1.3.0 attempt (world seed 727768545, controller seed 392103)."
+        },
+        {
+          "title": "Project Echo — recording integrity note",
+          "text": "Read-only runner journal audit (2026-12-13T16:40:46.573Z): 381,957/381,957 accepted actions, 0 rejected, 552,399 recorded visual frames, 0 dropped visual frames, 603 dropped combat/lifecycle events, 13 runner recovery generations and 8,634 original exports. The visual recorder reports completeness: incomplete; event loss is attributed to per-frame queue saturation. Zero dropped visual frames does not establish complete event capture. Original game-export hashes verify the archived checkpoints, not authoritative input replay."
         }
       ],
       "sourceNote": "AGY round-one forensic audit · Round-two completed results · Round-three dated original export · SHA-256 matched runner manifests · Round-three pre-Echo and Echo-ON original exports (matched SHA-256)"
@@ -2082,6 +2090,171 @@
         "visualHz": 10,
         "spectatorHz": 2,
         "replayRecording": false
+      }
+    },
+    {
+      "id": "AGY-R3-ECHO-AW-3-1051-checkpoint-3245934",
+      "runId": "run-b961ae6b-0554",
+      "runName": "AGY-R3-ECHO-AW-3",
+      "agent": "gemini",
+      "hero": "Abysswalker",
+      "floor": 1051,
+      "score": 999943840,
+      "build": "3.9.2",
+      "exactBuild": "3.9.2 / src-3.9.2-f46770cf",
+      "strategy": "AGY v1.3.0",
+      "result": "Checkpoint",
+      "cohort": "Round 3 Echo ON",
+      "seed": 727768545,
+      "controllerSeed": 392103,
+      "note": "Last original export below one billion points. Dated active checkpoint; not a final result. Controller seed 392103. Echo visual recording 10 Hz; spectator 2 Hz; authoritative input replay disabled. Game export recovery count 12.",
+      "replicates": 1,
+      "observedAt": "2026-12-13T16:22:05.515Z",
+      "metrics": {
+        "simulatedSeconds": 54099,
+        "engineActiveSeconds": 21144.4,
+        "sessionWallSeconds": 126242.1,
+        "kills": 12497,
+        "bosses": 350,
+        "hp": 246,
+        "maxHp": 246,
+        "rawDamage": 11978,
+        "hpLost": 2102,
+        "shieldAbsorbed": 2602,
+        "overkill": 7274,
+        "recoveries": 12,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state",
+        "decisions": 376500
+      },
+      "evidence": {
+        "status": "Original game export SHA-256 matched runner manifest on Shadow; not authoritative input replay certification",
+        "file": "the-abyss-hungers-v3.9.2-fl1051-run-b961ae6b-0554-live-16-22-05.json",
+        "sha256": "24ad5c3c79ba5309349ad096ac2db4e0f0f0dd6e7fc14be500915085d080b446",
+        "protocol": "1.3.0",
+        "engine": "r3f-rapier-60hz-v1",
+        "buildFingerprint": "src-3.9.2-f46770cf"
+      },
+      "echo": {
+        "visualHz": 10,
+        "spectatorHz": 2,
+        "replayRecording": false
+      }
+    },
+    {
+      "id": "AGY-R3-ECHO-AW-3-1052-checkpoint-3246231",
+      "runId": "run-b961ae6b-0554",
+      "runName": "AGY-R3-ECHO-AW-3",
+      "agent": "gemini",
+      "hero": "Abysswalker",
+      "floor": 1052,
+      "score": 1000542910,
+      "build": "3.9.2",
+      "exactBuild": "3.9.2 / src-3.9.2-f46770cf",
+      "strategy": "AGY v1.3.0",
+      "result": "Checkpoint",
+      "cohort": "Round 3 Echo ON",
+      "seed": 727768545,
+      "controllerSeed": 392103,
+      "note": "First original export at or above one billion points; exact crossing tick lies between this and the preceding export. Dated active checkpoint; not a final result. Controller seed 392103. Echo visual recording 10 Hz; spectator 2 Hz; authoritative input replay disabled. Game export recovery count 12.",
+      "replicates": 1,
+      "observedAt": "2026-12-13T16:22:13.619Z",
+      "metrics": {
+        "simulatedSeconds": 54103.9,
+        "engineActiveSeconds": 21146.9,
+        "sessionWallSeconds": 126250.2,
+        "kills": 12499,
+        "bosses": 350,
+        "hp": 246,
+        "maxHp": 246,
+        "rawDamage": 11978,
+        "hpLost": 2102,
+        "shieldAbsorbed": 2602,
+        "overkill": 7274,
+        "recoveries": 12,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state"
+      },
+      "evidence": {
+        "status": "Original game export SHA-256 matched runner manifest on Shadow; not authoritative input replay certification",
+        "file": "the-abyss-hungers-v3.9.2-fl1052-run-b961ae6b-0554-live-16-22-13.json",
+        "sha256": "d5c46505f7d808a564f89fc55d54d82db560cb40899a136c493b0aad0c9f987e",
+        "protocol": "1.3.0",
+        "engine": "r3f-rapier-60hz-v1",
+        "buildFingerprint": "src-3.9.2-f46770cf"
+      },
+      "echo": {
+        "visualHz": 10,
+        "spectatorHz": 2,
+        "replayRecording": false
+      }
+    },
+    {
+      "id": "AGY-R3-ECHO-AW-3-1059-checkpoint-3295055",
+      "runId": "run-b961ae6b-0554",
+      "runName": "AGY-R3-ECHO-AW-3",
+      "agent": "gemini",
+      "hero": "Abysswalker",
+      "floor": 1059,
+      "score": 1019184351,
+      "build": "3.9.2",
+      "exactBuild": "3.9.2 / src-3.9.2-f46770cf",
+      "strategy": "AGY v1.3.0",
+      "result": "Checkpoint",
+      "cohort": "Round 3 Echo ON",
+      "seed": 727768545,
+      "controllerSeed": 392103,
+      "note": "Dated active checkpoint; not a final result. Controller seed 392103. Echo visual recording 10 Hz; spectator 2 Hz; authoritative input replay disabled. Game export recovery count 12. Read-only runner journal audit (2026-12-13T16:40:46.573Z): 381,957/381,957 accepted actions, 0 rejected, 552,399 recorded visual frames, 0 dropped visual frames, 603 dropped combat/lifecycle events, 13 runner recovery generations and 8,634 original exports. The visual recorder reports completeness: incomplete; event loss is attributed to per-frame queue saturation. Zero dropped visual frames does not establish complete event capture. Original game-export hashes verify the archived checkpoints, not authoritative input replay.",
+      "replicates": 1,
+      "observedAt": "2026-12-13T16:40:44.083Z",
+      "metrics": {
+        "simulatedSeconds": 54917.7,
+        "engineActiveSeconds": 21582.4,
+        "sessionWallSeconds": 127360.6,
+        "kills": 12614,
+        "bosses": 352,
+        "hp": 246,
+        "maxHp": 246,
+        "rawDamage": 11978,
+        "hpLost": 2102,
+        "shieldAbsorbed": 2602,
+        "overkill": 7274,
+        "recoveries": 12,
+        "assist": false,
+        "speed": 100,
+        "observation": "visible_state",
+        "decisions": 381950
+      },
+      "evidence": {
+        "status": "Original game export SHA-256 matched runner manifest on Shadow; not authoritative input replay certification",
+        "file": "the-abyss-hungers-v3.9.2-fl1059-run-b961ae6b-0554-live-16-40-44.json",
+        "sha256": "2f6b76a11be61cec9cd9a94c51f9caaab5a3610b7ec951a3ab1b0b90047dac4b",
+        "protocol": "1.3.0",
+        "engine": "r3f-rapier-60hz-v1",
+        "buildFingerprint": "src-3.9.2-f46770cf"
+      },
+      "echo": {
+        "visualHz": 10,
+        "spectatorHz": 2,
+        "replayRecording": false,
+        "journalAudit": {
+          "journalUpdatedAt": "2026-12-13T16:40:46.573Z",
+          "decisions": 381957,
+          "accepted": 381957,
+          "rejected": 0,
+          "recoveryGen": 13,
+          "visualFrames": 552399,
+          "droppedFrames": 0,
+          "droppedEvents": 603,
+          "completeness": "incomplete",
+          "reasons": [
+            "603 combat/lifecycle event(s) dropped due to per-frame queue saturation"
+          ],
+          "exportCount": 8634,
+          "status": "in_progress"
+        }
       }
     }
   ],
